@@ -118,24 +118,29 @@ async function choose(k) {
   movePitch((S.i + 1) / N);
 
   if (Q.trick) {
-    // سؤالِ شوخی: فقط «چیپس و ماست‌موسیر» درسته
+    // سؤالِ شوخی: «چیپس و ماست‌موسیر» درسته
     if (o.ok) {
-      opts.forEach((el, j) => el.classList.add(j === k ? 'right' : 'dim'));
-      say(o.q);
-      react(b, 'hop', 1600);
-      confetti('fun', 18);
-      await wait(1900);
-    } else {
-      opts.forEach((el, j) => el.classList.add(j === k ? 'wrong' : 'dim'));
-      say(o.q);
+      // اول الکی عصبانی (شعله‌ی فانوس روی سرش)، بعد شیرین
+      opts.forEach((el, j) => el.classList.add(j === k ? 'picked' : 'dim'));
+      say(Q.angry);
       react(b, 'fire', 1700);
       await wait(1750);
+      opts[k].classList.remove('picked');
+      opts[k].classList.add('right');
       say(Q.sweet);
-      react(b, 'giggle', 1500);
+      react(b, 'hop', 1600);
+      confetti('fun', 18);
+      await wait(2300);
+    } else {
+      // «باشه… ولی ما فکر می‌کنیم جوابتون یه چیزِ دیگه بود» + چشمک
+      opts.forEach((el, j) => el.classList.add(j === k ? 'picked' : 'dim'));
+      say(Q.other);
+      react(b, 'giggle', 1900);
+      await wait(900);
       const ok = Q.o.findIndex((x) => x.ok);
       opts[ok].classList.remove('dim');
-      opts[ok].classList.add('right');
-      await wait(2300);
+      opts[ok].classList.add('hint-right');
+      await wait(1600);
     }
   } else {
     opts.forEach((el, j) => el.classList.add(j === k ? 'picked' : 'dim'));
